@@ -8,13 +8,15 @@ let isRunning: boolean = true;
 let subTotal: number = 0;
 let totalItemCount: number = 0;
 
-// Static menu data
-const menuItems = [
-  { id: 1, name: "Air Mineral", price: 3000, stock: 50 },
-  { id: 2, name: "Teh Pucuk", price: 3000, stock: 50 },
-  { id: 3, name: "Fruit Tea", price: 5000, stock: 50 },
-  { id: 4, name: "Sosis So Nice", price: 2000, stock: 50 },
-];
+type Items = {
+  id: number;
+  name: string;
+  price: number;
+  stock: number;
+};
+
+// Menu data
+const menuItems: Items[] = [{ id: 1, name: "buah", price: 2, stock: 3 }];
 
 // Logo
 const rawLogo = `
@@ -37,64 +39,6 @@ const rawLogo = `
                        ###.#..####... ###+...#
                            #      #- #####
 `;
-
-// Display application welcome banner to the terminal
-function showBanner(): void {
-  console.log(rawLogo);
-  console.log("========================================");
-  console.log(`   Selamat Datang di ${APP_NAME}!   `);
-  console.log("========================================\n");
-}
-
-// Display all menu items in the menuItems array
-function showMenu(): void {
-  console.log("--- DAFTAR MENU ---");
-  // Check if the menu is empty
-  if (menuItems.length > 0) {
-    for (let i = 0; i < menuItems.length; i++) {
-      const item = menuItems[i];
-      console.log(
-        `${i + 1}. ${item?.name}      - Rp ${item?.price}         - QTY: ${item?.stock}`,
-      );
-    }
-  } else {
-    console.log("Menu Sedang Kosong");
-  }
-  console.log("------------------------\n");
-}
-
-// Prompt and validate menu selection from the user
-function getMenuChoice() {
-  // Prompt user for menu number input
-  const menuChoiceInput: string = readline.question(
-    `Masukkan nomor menu yang ingin dibeli (1-${menuItems.length}): `,
-  );
-  const menuChoice: number = Number(menuChoiceInput);
-
-  // Validate whether the input corresponds to a valid menu item
-  if (
-    !Number.isInteger(menuChoice) ||
-    menuChoice < 1 ||
-    menuChoice > menuItems.length
-  ) {
-    console.log(
-      `Menu tidak valid! Silakan pilih nomor 1 sampai ${menuItems.length}.\n`,
-    );
-    return null;
-  }
-
-  // Store the selected item
-  const selectedItem = menuItems[menuChoice - 1];
-
-  if (!selectedItem) {
-    console.log(
-      `Menu tidak valid! Silakan pilih nomor 1 sampai ${menuItems.length}.\n`,
-    );
-    return null;
-  }
-
-  return selectedItem;
-}
 
 // Prompt and validate item quantity against store stock
 function getQuantity(selectedItem: any): number | null {
@@ -147,24 +91,42 @@ function showOrderSummary(): void {
   console.log("Terima kasih telah berbelanja!");
 }
 
-// Main application entry point
-function main(): void {
-  showBanner();
-  showMenu();
-
-  // Ordering loop
-  while (isRunning) {
-    const selectedItem = getMenuChoice();
-    if (!selectedItem) {
-      continue;
+function createOrder(): void {
+  console.log("--- DAFTAR MENU ---");
+  // Check if the menu is empty
+  if (menuItems.length > 0) {
+    for (let i = 0; i < menuItems.length; i++) {
+      const item = menuItems[i];
+      console.log(
+        `${i + 1}. ${item?.name}      - Rp ${item?.price}         - QTY: ${item?.stock}`,
+      );
     }
+
+    // Prompt user for menu number input
+    const menuChoiceInput: string = readline.question(
+      `Masukkan pilihan: (1-${menuItems.length}): `,
+    );
+    const menuChoice: number = Number(menuChoiceInput);
+
+    // Validate whether the input corresponds to a valid menu item
+    if (
+      !Number.isInteger(menuChoice) ||
+      menuChoice < 1 ||
+      menuChoice > menuItems.length
+    ) {
+      console.log(
+        `Menu tidak valid! Silakan pilih nomor 1 sampai ${menuItems.length}.\n`,
+      );
+    }
+
+    // Store the selected item
+    const selectedItem = menuItems[menuChoice - 1];
 
     const quantity = getQuantity(selectedItem);
-    if (quantity === null) {
-      continue;
-    }
 
-    processOrderItem(selectedItem, quantity);
+    if (quantity != null) {
+      processOrderItem(selectedItem, quantity);
+    }
 
     // Ask if the user wants to buy another item
     const buyAgain: boolean = Boolean(
@@ -173,11 +135,58 @@ function main(): void {
 
     // If not, exit the loop
     if (!buyAgain) {
-      isRunning = false;
+      showOrderSummary();
+    } else {
+      createOrder();
+    }
+  } else {
+    console.log("Menu Sedang Kosong");
+  }
+  console.log("------------------------\n");
+}
+
+// add item into brackets
+function addItem(): void {}
+
+// delete item into brackets
+function deleteItem(): void {}
+
+// update item into brackets
+function updateItem(): void {}
+
+// Main application entry point
+function main(): void {
+  console.log(rawLogo);
+
+  // Ordering loop
+  while (isRunning) {
+    console.log("========================================");
+    console.log(`   Selamat Datang di ${APP_NAME}!   `);
+    console.log("========================================\n");
+
+    console.log(`
+1. Order
+2. Add Item
+3. Delete Item
+4. Update Item
+      `);
+
+    const menuChoiceInput: string = readline.question(
+      `Masukkan pilihan: (1-4): `,
+    );
+    const menuChoice: number = Number(menuChoiceInput);
+
+    switch (menuChoice) {
+      case 1:
+        createOrder();
+      case 2:
+        addItem();
+      case 3:
+        deleteItem();
+      case 4:
+        updateItem();
     }
   }
-
-  showOrderSummary();
 }
 
 main();
