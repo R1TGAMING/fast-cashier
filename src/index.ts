@@ -1,22 +1,22 @@
 import * as readline from "readline-sync";
 
-// deklarasi nama aplikasi
+// Application name declaration
 const APP_NAME: string = "Fast Cashier";
 
-// deklarasi let untuk nilai yang akan berubah selama eksekusi program
+// Mutable state variables during program execution
 let isRunning: boolean = true;
 let subTotal: number = 0;
-let totalJumlahItem: number = 0;
+let totalItemCount: number = 0;
 
-// data menu statis
-const itemMenu = [
-  { id: 1, name: "Air Mineral", price: 3000, jumlah: 50 },
-  { id: 2, name: "Teh Pucuk", price: 3000, jumlah: 50 },
-  { id: 3, name: "Fruit Tea", price: 5000, jumlah: 50 },
-  { id: 4, name: "Sosis So Nice", price: 2000, jumlah: 50 },
+// Static menu data
+const menuItems = [
+  { id: 1, name: "Air Mineral", price: 3000, stock: 50 },
+  { id: 2, name: "Teh Pucuk", price: 3000, stock: 50 },
+  { id: 3, name: "Fruit Tea", price: 5000, stock: 50 },
+  { id: 4, name: "Sosis So Nice", price: 2000, stock: 50 },
 ];
 
-// logo
+// Logo
 const rawLogo = `
                       #########
                      #.+########
@@ -38,23 +38,23 @@ const rawLogo = `
                            #      #- #####
 `;
 
-// menampilkan sambutan aplikasi ke terminal
-function tampilkanBanner(): void {
+// Display application welcome banner to the terminal
+function showBanner(): void {
   console.log(rawLogo);
   console.log("========================================");
   console.log(`   Selamat Datang di ${APP_NAME}!   `);
   console.log("========================================\n");
 }
 
-// menampilkan semua data menu yang ada di array itemMenu
-function tampilkanMenu(): void {
+// Display all menu items in the menuItems array
+function showMenu(): void {
   console.log("--- DAFTAR MENU ---");
-  // validasi jika menu kosong
-  if (itemMenu.length > 0) {
-    for (let i = 0; i < itemMenu.length; i++) {
-      const item = itemMenu[i];
+  // Check if the menu is empty
+  if (menuItems.length > 0) {
+    for (let i = 0; i < menuItems.length; i++) {
+      const item = menuItems[i];
       console.log(
-        `${i + 1}. ${item?.name}      - Rp ${item?.price}         - QTY: ${item?.jumlah}`,
+        `${i + 1}. ${item?.name}      - Rp ${item?.price}         - QTY: ${item?.stock}`,
       );
     }
   } else {
@@ -63,116 +63,116 @@ function tampilkanMenu(): void {
   console.log("------------------------\n");
 }
 
-// meminta dan memvalidasi pilihan menu dari user
-function ambilPilihanMenu() {
-  // meminta input nomor menu dari user
-  const pilihanMenuStr: string = readline.question(
-    `Masukkan nomor menu yang ingin dibeli (1-${itemMenu.length}): `,
+// Prompt and validate menu selection from the user
+function getMenuChoice() {
+  // Prompt user for menu number input
+  const menuChoiceInput: string = readline.question(
+    `Masukkan nomor menu yang ingin dibeli (1-${menuItems.length}): `,
   );
-  const pilihanMenu: number = Number(pilihanMenuStr);
+  const menuChoice: number = Number(menuChoiceInput);
 
-  // validasi input apakah valid sesuai menu
+  // Validate whether the input corresponds to a valid menu item
   if (
-    !Number.isInteger(pilihanMenu) ||
-    pilihanMenu < 1 ||
-    pilihanMenu > itemMenu.length
+    !Number.isInteger(menuChoice) ||
+    menuChoice < 1 ||
+    menuChoice > menuItems.length
   ) {
     console.log(
-      `Menu tidak valid! Silakan pilih nomor 1 sampai ${itemMenu.length}.\n`,
+      `Menu tidak valid! Silakan pilih nomor 1 sampai ${menuItems.length}.\n`,
     );
     return null;
   }
 
-  // menyimpan item yg di pilih di keranjang
-  const keranjang = itemMenu[pilihanMenu - 1];
+  // Store the selected item
+  const selectedItem = menuItems[menuChoice - 1];
 
-  if (!keranjang) {
+  if (!selectedItem) {
     console.log(
-      `Menu tidak valid! Silakan pilih nomor 1 sampai ${itemMenu.length}.\n`,
+      `Menu tidak valid! Silakan pilih nomor 1 sampai ${menuItems.length}.\n`,
     );
     return null;
   }
 
-  return keranjang;
+  return selectedItem;
 }
 
-// meminta dan memvalidasi jumlah item terhadap stok toko
-function ambilJumlah(keranjang: any): number | null {
-  // meminta input jumlah item
-  const jumlahStr: string = readline.question(
+// Prompt and validate item quantity against store stock
+function getQuantity(selectedItem: any): number | null {
+  // Prompt for item quantity input
+  const quantityInput: string = readline.question(
     "Masukkan jumlah yang ingin dibeli: ",
   );
-  const jumlah: number = Number(jumlahStr);
+  const quantity: number = Number(quantityInput);
 
-  // validasi angka bulat
-  if (!Number.isInteger(jumlah) || jumlah <= 0) {
+  // Validate positive integer input
+  if (!Number.isInteger(quantity) || quantity <= 0) {
     console.log("Jumlah tidak valid! Masukkan angka bulat lebih dari 0.\n");
     return null;
   }
 
-  // validasi jika stok toko mencukupi
-  if (jumlah > keranjang.jumlah) {
+  // Check if store stock is sufficient
+  if (quantity > selectedItem.stock) {
     console.log("Jumlah melebihi stok toko");
     return null;
   }
 
-  return jumlah;
+  return quantity;
 }
 
-// memproses pesanan item, memperbarui stok, dan menambahkan ke total belanja
-function prosesItemBelanja(keranjang: any, jumlah: number): void {
-  // menyimpan total price item
-  const itemTotal: number = keranjang.price * jumlah;
+// Process item order, update stock, and add to shopping total
+function processOrderItem(selectedItem: any, quantity: number): void {
+  // Calculate total price for the item
+  const itemTotal: number = selectedItem.price * quantity;
 
-  // mengurangi jumlah dengan jumlah item yg dibeli
-  keranjang.jumlah -= jumlah;
+  // Deduct purchased quantity from stock
+  selectedItem.stock -= quantity;
 
-  // menyimpan total keselurahan pembelanjaan
+  // Accumulate overall purchase totals
   subTotal += itemTotal;
-  totalJumlahItem += jumlah;
+  totalItemCount += quantity;
 
-  // menampilkan informasi pembelanjaan
+  // Display purchase confirmation
   console.log(
-    `Berhasil menambahkan ${jumlah}x ${keranjang.name} ke keranjang. (Subtotal sementara: Rp ${subTotal})\n`,
+    `Berhasil menambahkan ${quantity}x ${selectedItem.name} ke keranjang. (Subtotal sementara: Rp ${subTotal})\n`,
   );
 }
 
-// menampilkan ringkasan akhir pesanan
+// Display final order summary
 function showOrderSummary(): void {
   console.log("\n========================================");
   console.log("           RINGKASAN PESANAN            ");
   console.log("========================================");
-  console.log(`Total Item : ${totalJumlahItem}`);
+  console.log(`Total Item : ${totalItemCount}`);
   console.log(`Total Bayar: Rp ${subTotal}`);
   console.log("Terima kasih telah berbelanja!");
 }
 
-// membuat fungsi
+// Main application entry point
 function main(): void {
-  tampilkanBanner();
-  tampilkanMenu();
+  showBanner();
+  showMenu();
 
-  // loop untuk pemesanan
+  // Ordering loop
   while (isRunning) {
-    const keranjang = ambilPilihanMenu();
-    if (!keranjang) {
+    const selectedItem = getMenuChoice();
+    if (!selectedItem) {
       continue;
     }
 
-    const jumlah = ambilJumlah(keranjang);
-    if (jumlah === null) {
+    const quantity = getQuantity(selectedItem);
+    if (quantity === null) {
       continue;
     }
 
-    prosesItemBelanja(keranjang, jumlah);
+    processOrderItem(selectedItem, quantity);
 
-    // menanyakan apakah ingin membeli lagi, jika iya mengulang ke atas
-    const beliLagi: boolean = Boolean(
+    // Ask if the user wants to buy another item
+    const buyAgain: boolean = Boolean(
       readline.keyInYN("Apakah anda ingin membeli menu lain? "),
     );
 
-    // jika tidak, looping selesai
-    if (!beliLagi) {
+    // If not, exit the loop
+    if (!buyAgain) {
       isRunning = false;
     }
   }
