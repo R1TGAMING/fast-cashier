@@ -158,7 +158,44 @@ function createOrder(): void {
 }
 
 // add item into brackets
-function addItem(): void {}
+function addItem(): void {
+  console.log("\n--- TAMBAH MENU BARU ---");
+
+  const namaBaru: string = readline.question("Masukkan nama menu baru: ").trim();
+  if (!namaBaru) {
+    console.log("Nama menu tidak boleh kosong!\n");
+    return;
+  }
+
+  const hargaStr: string = readline.question("Masukkan harga menu (Rp): ");
+  const hargaBaru: number = Number(hargaStr);
+  if (!Number.isInteger(hargaBaru) || hargaBaru <= 0) {
+    console.log("Harga tidak valid! Masukkan angka bulat lebih dari 0.\n");
+    return;
+  }
+
+  const stokStr: string = readline.question("Masukkan jumlah stok awal: ");
+  const stokBaru: number = Number(stokStr);
+  if (!Number.isInteger(stokBaru) || stokBaru <= 0) {
+    console.log("Stok tidak valid! Masukkan angka bulat lebih dari 0.\n");
+    return;
+  }
+
+  // Sesuaikan "Items" atau "itemMenu" mengikuti nama array di bagian atas file
+  const idBaru: number =
+    menuItems.length > 0
+      ? Math.max(...menuItems.map((item) => item.id)) + 1
+      : 1;
+
+  menuItems.push({
+    id: idBaru,
+    name: namaBaru,
+    price: hargaBaru,
+    stock: stokBaru,
+  });
+
+  console.log(`Menu "${namaBaru}" berhasil ditambahkan!\n`);
+}
 
 // delete item into brackets
 function deleteItem(): void {}
