@@ -41,7 +41,7 @@ const rawLogo = `
 `;
 
 // Prompt and validate item quantity against store stock
-function getQuantity(selectedItem: any): number | null {
+function getQuantity(selectedItem: Items): number | null {
   // Prompt for item quantity input
   const quantityInput: string = readline.question(
     "Masukkan jumlah yang ingin dibeli: ",
@@ -64,7 +64,7 @@ function getQuantity(selectedItem: any): number | null {
 }
 
 // Process item order, update stock, and add to shopping total
-function processOrderItem(selectedItem: any, quantity: number): void {
+function processOrderItem(selectedItem: Items, quantity: number): void {
   // Calculate total price for the item
   const itemTotal: number = selectedItem.price * quantity;
 
@@ -117,21 +117,33 @@ function createOrder(): void {
       console.log(
         `Menu tidak valid! Silakan pilih nomor 1 sampai ${menuItems.length}.\n`,
       );
+      createOrder();
+      return;
     }
 
     // Store the selected item
     const selectedItem = menuItems[menuChoice - 1];
+    if (!selectedItem) {
+      console.log(
+        `Menu tidak valid! Silakan pilih nomor 1 sampai ${menuItems.length}.\n`,
+      );
+      createOrder();
+      return;
+    }
 
-    const quantity = getQuantity(selectedItem);
+    if (selectedItem.stock <= 0) {
+      console.log("Stok item ini sudah habis!\n");
+    } else {
+      const quantity = getQuantity(selectedItem);
 
-    if (quantity != null) {
-      processOrderItem(selectedItem, quantity);
+      if (quantity !== null) {
+        processOrderItem(selectedItem, quantity);
+      }
     }
 
     // Ask if the user wants to buy another item
-    const buyAgain: boolean = Boolean(
-      readline.keyInYN("Apakah anda ingin membeli menu lain? "),
-    );
+    const buyAgain: boolean =
+      readline.keyInYN("Apakah anda ingin membeli menu lain? ") === true;
 
     // If not, exit the loop
     if (!buyAgain) {
@@ -179,12 +191,19 @@ function main(): void {
     switch (menuChoice) {
       case 1:
         createOrder();
+        break;
       case 2:
         addItem();
+        break;
       case 3:
         deleteItem();
+        break;
       case 4:
         updateItem();
+        break;
+      default:
+        console.log("Pilihan tidak valid! Silakan pilih nomor 1 sampai 4.\n");
+        break;
     }
   }
 }
