@@ -98,7 +98,7 @@ function createOrder(): void {
     for (let i = 0; i < menuItems.length; i++) {
       const item = menuItems[i];
       console.log(
-        `${i + 1}. ${item?.name}      - Rp ${item?.price}         - QTY: ${item?.stock}`,
+        `${i + 1}. ${item?.name}      - Rp${item?.price.toLocaleString("id-ID")}         - QTY: ${item?.stock}`,
       );
     }
 
@@ -157,11 +157,16 @@ function createOrder(): void {
   console.log("------------------------\n");
 }
 
+// read menu
+function menu(): void {}
+
 // add item into brackets
 function addItem(): void {
   console.log("\n--- TAMBAH MENU BARU ---");
 
-  const namaBaru: string = readline.question("Masukkan nama menu baru: ").trim();
+  const namaBaru: string = readline
+    .question("Masukkan nama menu baru: ")
+    .trim();
   if (!namaBaru) {
     console.log("Nama menu tidak boleh kosong!\n");
     return;
@@ -215,10 +220,11 @@ function main(): void {
 
     console.log(`
 1. Order
-2. Add Item
-3. Delete Item
-4. Update Item
-5. Exit
+2. Check Menu
+3. Add Item Menu
+4. Update Item Menu
+5. Delete Item Menu
+6. Exit
       `);
 
     const menuChoiceInput: string = readline.question(
@@ -231,15 +237,18 @@ function main(): void {
         createOrder();
         break;
       case 2:
-        addItem();
+        menu();
         break;
       case 3:
-        deleteItem();
+        addItem();
         break;
       case 4:
-        updateItem();
+        deleteItem();
         break;
       case 5:
+        updateItem();
+        break;
+      case 6:
         console.log("Exit Successfully!");
         isRunning = false;
         break;
