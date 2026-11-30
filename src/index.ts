@@ -16,7 +16,7 @@ type Items = {
 };
 
 // Menu data
-const menuItems: Items[] = [{ id: 1, name: "buah", price: 2, stock: 3 }];
+const menuItems: Items[] = [];
 
 // Logo
 const rawLogo = `
@@ -174,17 +174,18 @@ function main(): void {
   while (isRunning) {
     console.log("========================================");
     console.log(`   Selamat Datang di ${APP_NAME}!   `);
-    console.log("========================================\n");
+    console.log("========================================");
 
     console.log(`
 1. Order
 2. Add Item
 3. Delete Item
 4. Update Item
+5. Exit
       `);
 
     const menuChoiceInput: string = readline.question(
-      `Masukkan pilihan: (1-4): `,
+      `Masukkan pilihan: (1-5): `,
     );
     const menuChoice: number = Number(menuChoiceInput);
 
@@ -200,6 +201,10 @@ function main(): void {
         break;
       case 4:
         updateItem();
+        break;
+      case 5:
+        console.log("Exit Successfully!");
+        isRunning = false;
         break;
       default:
         console.log("Pilihan tidak valid! Silakan pilih nomor 1 sampai 4.\n");
