@@ -92,11 +92,15 @@ function showOrderSummary(): void {
 }
 
 function createOrder(): void {
-  console.log("--- DAFTAR MENU ---");
+  console.log("\n========================================");
+  console.log("                  MENU            ");
+  console.log("========================================\n");
+
   // Check if the menu is empty
   if (menuItems.length > 0) {
     for (let i = 0; i < menuItems.length; i++) {
       const item = menuItems[i];
+
       console.log(
         `${i + 1}. ${item?.name}      - Rp${item?.price.toLocaleString("id-ID")}         - QTY: ${item?.stock}`,
       );
@@ -104,7 +108,7 @@ function createOrder(): void {
 
     // Prompt user for menu number input
     const menuChoiceInput: string = readline.question(
-      `Masukkan pilihan: (1-${menuItems.length}): `,
+      `\nMasukkan pilihan: (1-${menuItems.length}): `,
     );
     const menuChoice: number = Number(menuChoiceInput);
 
@@ -158,28 +162,28 @@ function createOrder(): void {
 }
 
 // read menu
-function checkMenu(): void {}
+function checkItem(): void {}
 
 // add item into brackets
 function addItem(): void {
-  console.log("\n--- TAMBAH MENU BARU ---");
+  console.log("\n=================== TAMBAH MENU BARU ===================");
 
   const namaBaru: string = readline
-    .question("Masukkan nama menu baru: ")
+    .question("• Masukkan nama menu baru: ")
     .trim();
   if (!namaBaru) {
     console.log("Nama menu tidak boleh kosong!\n");
     return;
   }
 
-  const hargaStr: string = readline.question("Masukkan harga menu (Rp): ");
+  const hargaStr: string = readline.question("• Masukkan harga menu (Rp): ");
   const hargaBaru: number = Number(hargaStr);
   if (!Number.isInteger(hargaBaru) || hargaBaru <= 0) {
     console.log("Harga tidak valid! Masukkan angka bulat lebih dari 0.\n");
     return;
   }
 
-  const stokStr: string = readline.question("Masukkan jumlah stok awal: ");
+  const stokStr: string = readline.question("• Masukkan jumlah stok awal: ");
   const stokBaru: number = Number(stokStr);
   if (!Number.isInteger(stokBaru) || stokBaru <= 0) {
     console.log("Stok tidak valid! Masukkan angka bulat lebih dari 0.\n");
@@ -244,7 +248,7 @@ function main(): void {
         createOrder();
         break;
       case 2:
-        checkMenu();
+        checkItem();
         break;
       case 3:
         addItem();
