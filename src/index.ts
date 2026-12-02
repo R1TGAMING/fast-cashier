@@ -158,7 +158,7 @@ function createOrder(): void {
 }
 
 // read menu
-function menu(): void {}
+function checkMenu(): void {}
 
 // add item into brackets
 function addItem(): void {
