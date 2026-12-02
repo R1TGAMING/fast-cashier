@@ -237,7 +237,7 @@ function main(): void {
         createOrder();
         break;
       case 2:
-        menu();
+        checkMenu();
         break;
       case 3:
         addItem();
