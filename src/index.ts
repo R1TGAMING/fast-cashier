@@ -100,19 +100,26 @@ function createOrder(): void {
   if (menuItems.length > 0) {
     for (let i = 0; i < menuItems.length; i++) {
       const item = menuItems[i];
-
-      console.log(
-        `${i + 1}. ${item?.name}      - Rp${item?.price.toLocaleString("id-ID")}         - QTY: ${item?.stock}`,
-      );
+      console.log("--------------------------------");
+      console.log(`ID        : ${item?.id}`);
+      console.log(`Nama Menu : ${item?.name}`);
+      console.log(`Harga     : Rp${item?.price.toLocaleString("id-ID")}`);
+      console.log(`Stok      : ${item?.stock}`);
     }
+    console.log("--------------------------------");
 
     // Prompt user for menu number input
     const menuChoiceInput: string = readline.question(
-      `\nMasukkan pilihan: (1-${menuItems.length}): `,
+      `\nMasukkan pilihan: (1-${menuItems.length}) / 0 untuk kembali: `,
     );
     const menuChoice: number = Number(menuChoiceInput);
 
     // Validate whether the input corresponds to a valid menu item
+
+    if (menuChoice == 0) {
+      return;
+    }
+
     if (
       !Number.isInteger(menuChoice) ||
       menuChoice < 1 ||
@@ -282,7 +289,7 @@ function main(): void {
 
     console.log(`
 1. Order
-2. Check Menu
+2. Check Item
 3. Add Item Menu
 4. Update Item Menu
 5. Delete Item Menu
