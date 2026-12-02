@@ -92,11 +92,15 @@ function showOrderSummary(): void {
 }
 
 function createOrder(): void {
-  console.log("--- DAFTAR MENU ---");
+  console.log("\n========================================");
+  console.log("                  MENU            ");
+  console.log("========================================\n");
+
   // Check if the menu is empty
   if (menuItems.length > 0) {
     for (let i = 0; i < menuItems.length; i++) {
       const item = menuItems[i];
+
       console.log(
         `${i + 1}. ${item?.name}      - Rp${item?.price.toLocaleString("id-ID")}         - QTY: ${item?.stock}`,
       );
@@ -104,7 +108,7 @@ function createOrder(): void {
 
     // Prompt user for menu number input
     const menuChoiceInput: string = readline.question(
-      `Masukkan pilihan: (1-${menuItems.length}): `,
+      `\nMasukkan pilihan: (1-${menuItems.length}): `,
     );
     const menuChoice: number = Number(menuChoiceInput);
 
@@ -158,16 +162,16 @@ function createOrder(): void {
 }
 
 // read menu: display all menu items and search details by ID
-function checkMenu(): void {
- console.log("\n========== DAFTAR MENU ==========");
+function checkItem(): void {
+  console.log("\n========== DAFTAR MENU ==========");
 
- // check whether the menu is empty
- if (menuItems.length === 0) {
+  // check whether the menu is empty
+  if (menuItems.length === 0) {
     console.log("Menu sedang kosong. Belum ada item yang tersedia.\n");
     return;
   }
 
-   // Display all menu items
+  // Display all menu items
   for (const item of menuItems) {
     console.log("--------------------------------");
     console.log(`ID        : ${item.id}`);
@@ -175,15 +179,15 @@ function checkMenu(): void {
     console.log(`Harga     : Rp${item.price.toLocaleString("id-ID")}`);
     console.log(`Stok      : ${item.stock}`);
   }
-console.log("--------------------------------");
+  console.log("--------------------------------");
 
-// Ask for an ID to display menu details
+  // Ask for an ID to display menu details
   const idInput: string = readline.question(
     "Masukkan ID menu untuk melihat detail (0 untuk kembali): ",
   );
   const selectedId: number = Number(idInput);
 
- // Return to the main menu
+  // Return to the main menu
   if (selectedId === 0) {
     console.log("Kembali ke menu utama.\n");
     return;
@@ -213,24 +217,24 @@ console.log("--------------------------------");
 
 // add item into brackets
 function addItem(): void {
-  console.log("\n--- TAMBAH MENU BARU ---");
+  console.log("\n=================== TAMBAH MENU BARU ===================");
 
   const namaBaru: string = readline
-    .question("Masukkan nama menu baru: ")
+    .question("• Masukkan nama menu baru: ")
     .trim();
   if (!namaBaru) {
     console.log("Nama menu tidak boleh kosong!\n");
     return;
   }
 
-  const hargaStr: string = readline.question("Masukkan harga menu (Rp): ");
+  const hargaStr: string = readline.question("• Masukkan harga menu (Rp): ");
   const hargaBaru: number = Number(hargaStr);
   if (!Number.isInteger(hargaBaru) || hargaBaru <= 0) {
     console.log("Harga tidak valid! Masukkan angka bulat lebih dari 0.\n");
     return;
   }
 
-  const stokStr: string = readline.question("Masukkan jumlah stok awal: ");
+  const stokStr: string = readline.question("• Masukkan jumlah stok awal: ");
   const stokBaru: number = Number(stokStr);
   if (!Number.isInteger(stokBaru) || stokBaru <= 0) {
     console.log("Stok tidak valid! Masukkan angka bulat lebih dari 0.\n");
@@ -295,7 +299,7 @@ function main(): void {
         createOrder();
         break;
       case 2:
-        checkMenu();
+        checkItem();
         break;
       case 3:
         addItem();
