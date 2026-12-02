@@ -200,6 +200,13 @@ function addItem(): void {
   });
 
   console.log(`Menu "${namaBaru}" berhasil ditambahkan!\n`);
+  console.table([
+    {
+      name: namaBaru,
+      price: "Rp" + hargaBaru.toLocaleString("id-ID"),
+      stock: stokBaru,
+    },
+  ]);
 }
 
 // delete item into brackets
@@ -237,7 +244,7 @@ function main(): void {
         createOrder();
         break;
       case 2:
-        menu();
+        checkMenu();
         break;
       case 3:
         addItem();
