@@ -161,8 +161,59 @@ function createOrder(): void {
   console.log("------------------------\n");
 }
 
-// read menu
-function checkItem(): void {}
+// read menu: display all menu items and search details by ID
+function checkItem(): void {
+  console.log("\n========== DAFTAR MENU ==========");
+
+  // check whether the menu is empty
+  if (menuItems.length === 0) {
+    console.log("Menu sedang kosong. Belum ada item yang tersedia.\n");
+    return;
+  }
+
+  // Display all menu items
+  for (const item of menuItems) {
+    console.log("--------------------------------");
+    console.log(`ID        : ${item.id}`);
+    console.log(`Nama Menu : ${item.name}`);
+    console.log(`Harga     : Rp${item.price.toLocaleString("id-ID")}`);
+    console.log(`Stok      : ${item.stock}`);
+  }
+  console.log("--------------------------------");
+
+  // Ask for an ID to display menu details
+  const idInput: string = readline.question(
+    "Masukkan ID menu untuk melihat detail (0 untuk kembali): ",
+  );
+  const selectedId: number = Number(idInput);
+
+  // Return to the main menu
+  if (selectedId === 0) {
+    console.log("Kembali ke menu utama.\n");
+    return;
+  }
+
+  // Validate ID input
+  if (!Number.isInteger(selectedId) || selectedId < 0) {
+    console.log("ID tidak valid! Masukkan angka yang benar.\n");
+    return;
+  }
+
+  // Find menu item by ID
+  const foundItem = menuItems.find((item) => item.id === selectedId);
+
+  // Display the selected menu details
+  if (foundItem) {
+    console.log("\n========== DETAIL MENU ==========");
+    console.log(`ID        : ${foundItem.id}`);
+    console.log(`Nama Menu : ${foundItem.name}`);
+    console.log(`Harga     : Rp${foundItem.price.toLocaleString("id-ID")}`);
+    console.log(`Stok      : ${foundItem.stock}`);
+    console.log("=================================\n");
+  } else {
+    console.log("Menu dengan ID tersebut tidak ditemukan.\n");
+  }
+}
 
 // add item into brackets
 function addItem(): void {
@@ -239,7 +290,7 @@ function main(): void {
       `);
 
     const menuChoiceInput: string = readline.question(
-      `Masukkan pilihan: (1-5): `,
+      `Masukkan pilihan: (1-6): `,
     );
     const menuChoice: number = Number(menuChoiceInput);
 
@@ -254,17 +305,17 @@ function main(): void {
         addItem();
         break;
       case 4:
-        deleteItem();
+        updateItem();
         break;
       case 5:
-        updateItem();
+        deleteItem();
         break;
       case 6:
         console.log("Exit Successfully!");
         isRunning = false;
         break;
       default:
-        console.log("Pilihan tidak valid! Silakan pilih nomor 1 sampai 4.\n");
+        console.log("Pilihan tidak valid! Silakan pilih nomor 1 sampai 6.\n");
         break;
     }
   }
