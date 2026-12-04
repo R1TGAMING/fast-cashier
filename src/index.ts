@@ -280,6 +280,12 @@ function updateItem(): void {
 
   console.log("\n=================== UPDATE MENU ===================\n");
 
+  // check whether the menu is empty
+  if (menuItems.length === 0) {
+    console.log("Menu sedang kosong. Belum ada item yang tersedia.\n");
+    return;
+  }
+
   for (let i = 0; i < menuItems.length; i++) {
     const item = menuItems[i];
     console.log("--------------------------------");
