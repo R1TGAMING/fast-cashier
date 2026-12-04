@@ -275,7 +275,127 @@ function addItem(): void {
 function deleteItem(): void {}
 
 // update item into brackets
-function updateItem(): void {}
+function updateItem(): void {
+  let updateAgain: boolean = false;
+
+  console.log("\n=================== UPDATE MENU ===================\n");
+
+  for (let i = 0; i < menuItems.length; i++) {
+    const item = menuItems[i];
+    console.log("--------------------------------");
+    console.log(`ID        : ${item?.id}`);
+    console.log(`Nama Menu : ${item?.name}`);
+    console.log(`Harga     : Rp${item?.price.toLocaleString("id-ID")}`);
+    console.log(`Stok      : ${item?.stock}`);
+  }
+  console.log("--------------------------------\n");
+
+  const inputId: number = Number(
+    readline.question("• Masukan ID yang ingin diupdate (0: untuk kembali): "),
+  );
+
+  if (inputId === 0) {
+    console.log("Berhasil keluar");
+    return;
+  }
+
+  const index: number = menuItems.findIndex((value) => value.id === inputId);
+
+  if (index === -1) {
+    console.log("ID tidak ditemukan coba lagi.");
+    updateItem();
+  }
+
+  const item = menuItems[index];
+
+  do {
+    console.log(`
+1. Nama
+2. Harga
+3. Stok
+4. Exit\n`);
+    const inputUpdate: number = Number(
+      readline.question("• Masukan data yang ingin diubah (1/2/3): "),
+    );
+
+    switch (inputUpdate) {
+      case 1:
+        const inputNama = readline.question(
+          `• Berikan nilai yang diubah (${item?.name}): `,
+        );
+
+        if (inputNama.length === 0) {
+          console.log("Nilai tidak boleh kosong! coba lagi.");
+          updateAgain = true;
+          break;
+        }
+
+        item!.name = inputNama;
+
+        console.log(`Menu ID "${item?.id}" berhasil diupdate!\n`);
+        console.table([
+          {
+            name: item?.name,
+            price: "Rp" + item?.price.toLocaleString("id-ID"),
+            stock: item?.stock,
+          },
+        ]);
+
+        updateAgain =
+          readline.keyInYN("• Apakah ingin update menu lagi? ") === true;
+
+        break;
+      case 2:
+        const inputPrice: number = Number(
+          readline.question(`• Berikan nilai yang diubah (${item?.price}): `),
+        );
+
+        if (inputPrice) item!.price = inputPrice;
+
+        console.log(`Menu ID "${item?.id}" berhasil diupdate!\n`);
+        console.table([
+          {
+            name: item?.name,
+            price: "Rp" + item?.price.toLocaleString("id-ID"),
+            stock: item?.stock,
+          },
+        ]);
+
+        updateAgain =
+          readline.keyInYN("• Apakah ingin update menu lagi? ") === true;
+
+        break;
+      case 3:
+        const inputStock: number = Number(
+          readline.question(`• Berikan nilai yang diubah (${item?.stock}): `),
+        );
+
+        item!.stock = inputStock;
+
+        console.log(`Menu ID "${item?.id}" berhasil diupdate!\n`);
+        console.table([
+          {
+            name: item?.name,
+            price: "Rp" + item?.price.toLocaleString("id-ID"),
+            stock: item?.stock,
+          },
+        ]);
+
+        updateAgain =
+          readline.keyInYN("Apakah ingin update menu lagi? ") === true;
+
+        break;
+      case 4:
+        console.log("Berhasil keluar");
+        updateItem();
+        break;
+      default:
+        console.log("Pilihan tidak valid atau tidak ada coba lagi.");
+        updateAgain = true;
+        break;
+    }
+  } while (updateAgain);
+}
 
 // Main application entry point
 function main(): void {
