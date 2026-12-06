@@ -13,6 +13,7 @@ type Items = {
   name: string;
   price: number;
   stock: number;
+  category: string;
 };
 
 // Data menu
@@ -105,6 +106,7 @@ function createOrder(): void {
       console.log(`Nama Menu : ${item?.name}`);
       console.log(`Harga     : Rp${item?.price.toLocaleString("id-ID")}`);
       console.log(`Stok      : ${item?.stock}`);
+      console.log(`Category  : ${item?.category}`);
     }
     console.log("--------------------------------");
 
@@ -185,6 +187,7 @@ function checkItem(): void {
     console.log(`Nama Menu : ${item.name}`);
     console.log(`Harga     : Rp${item.price.toLocaleString("id-ID")}`);
     console.log(`Stok      : ${item.stock}`);
+    console.log(`Category  : ${item.category}`);
   }
   console.log("--------------------------------");
 
@@ -216,6 +219,7 @@ function checkItem(): void {
     console.log(`Nama Menu : ${foundItem.name}`);
     console.log(`Harga     : Rp${foundItem.price.toLocaleString("id-ID")}`);
     console.log(`Stok      : ${foundItem.stock}`);
+    console.log(`Category  : ${foundItem.category}`);
     console.log("=================================\n");
   } else {
     console.log("Menu dengan ID tersebut tidak ditemukan.\n");
@@ -248,6 +252,29 @@ function addItem(): void {
     return;
   }
 
+  if (menuItems.length !== 0) {
+    const categories = menuItems
+      .map((item) => item.category)
+      .filter(
+        (cat, i) => menuItems.findIndex((item) => item.category === cat) === i,
+      );
+
+    console.log("\nCategory List / Buat Baru");
+    console.log("--------------------------------");
+    for (const category of categories) {
+      console.log(`• ${category}`);
+    }
+    console.log("--------------------------------\n");
+  }
+
+  const categoryBaru: string = readline
+    .question("• Masukkan category yang ingin dimasukan: ")
+    .trim();
+  if (!categoryBaru) {
+    console.log("Category menu tidak boleh kosong!\n");
+    return;
+  }
+
   // Sesuaikan "Items" atau "itemMenu" mengikuti nama array di bagian atas file
   const idBaru: number =
     menuItems.length > 0
@@ -259,6 +286,7 @@ function addItem(): void {
     name: namaBaru,
     price: hargaBaru,
     stock: stokBaru,
+    category: categoryBaru,
   });
 
   console.log(`Menu "${namaBaru}" berhasil ditambahkan!\n`);
@@ -288,6 +316,7 @@ function deleteItem(): void {
     console.log(`Nama Menu : ${item.name}`);
     console.log(`Harga     : Rp${item.price.toLocaleString("id-ID")}`);
     console.log(`Stok      : ${item.stock}`);
+    console.log(`Category  : ${item.category}`);
   }
   console.log("--------------------------------");
 
@@ -353,6 +382,7 @@ function updateItem(): void {
     console.log(`Nama Menu : ${item?.name}`);
     console.log(`Harga     : Rp${item?.price.toLocaleString("id-ID")}`);
     console.log(`Stok      : ${item?.stock}`);
+    console.log(`Category  : ${item?.category}`);
   }
   console.log("--------------------------------\n");
 
@@ -379,7 +409,8 @@ function updateItem(): void {
 1. Nama
 2. Harga
 3. Stok
-4. Exit\n`);
+4. Kategori
+5. Exit\n`);
     const inputUpdate: number = Number(
       readline.question("• Masukan data yang ingin diubah (1/2/3): "),
     );
@@ -392,6 +423,17 @@ function updateItem(): void {
 
         if (inputNama.length === 0) {
           console.log("Nilai tidak boleh kosong! coba lagi.");
+          updateAgain = true;
+          break;
+        }
+
+        const confirmUpdateNama: boolean =
+          readline.keyInYN(
+            `Apakah anda yakin ingin mengupdate menu "${item?.name}" (ID: ${item?.id})? `,
+          ) === true;
+
+        if (!confirmUpdateNama) {
+          console.log("Pembaruan dibatalkan.\n");
           updateAgain = true;
           break;
         }
@@ -416,6 +458,17 @@ function updateItem(): void {
           readline.question(`• Berikan nilai yang diubah (${item?.price}): `),
         );
 
+        const confirmUpdateHarga: boolean =
+          readline.keyInYN(
+            `Apakah anda yakin ingin mengupdate menu "${item?.price}" (ID: ${item?.id})? `,
+          ) === true;
+
+        if (!confirmUpdateHarga) {
+          console.log("Pembaruan dibatalkan.\n");
+          updateAgain = true;
+          break;
+        }
+
         if (inputPrice) item!.price = inputPrice;
 
         console.log(`Menu ID "${item?.id}" berhasil diupdate!\n`);
@@ -436,6 +489,17 @@ function updateItem(): void {
           readline.question(`• Berikan nilai yang diubah (${item?.stock}): `),
         );
 
+        const confirmUpdateStock: boolean =
+          readline.keyInYN(
+            `Apakah anda yakin ingin mengupdate menu "${item?.stock}" (ID: ${item?.id})? `,
+          ) === true;
+
+        if (!confirmUpdateStock) {
+          console.log("Pembaruan dibatalkan.\n");
+          updateAgain = true;
+          break;
+        }
+
         item!.stock = inputStock;
 
         console.log(`Menu ID "${item?.id}" berhasil diupdate!\n`);
@@ -452,6 +516,40 @@ function updateItem(): void {
 
         break;
       case 4:
+        if (menuItems.length !== 0) {
+          const categories = menuItems
+            .map((item) => item.category)
+            .filter(
+              (cat, i) =>
+                menuItems.findIndex((item) => item.category === cat) === i,
+            );
+
+          console.log("\nCategory List / Buat Baru");
+          console.log("--------------------------------");
+          for (const category of categories) {
+            console.log(`• ${category}`);
+          }
+          console.log("--------------------------------\n");
+        }
+
+        const inputCateogry: string = readline.question(
+          `• Berikan nilai yang diubah (${item?.stock}): `,
+        );
+        const confirmCategory: boolean =
+          readline.keyInYN(
+            `Apakah anda yakin ingin mengupdate menu "${item?.category}" (ID: ${item?.id})? `,
+          ) === true;
+
+        if (!confirmCategory) {
+          console.log("Pembaruan dibatalkan.\n");
+          updateAgain = true;
+          break;
+        }
+
+        item!.category = inputCateogry;
+
+        break;
+      case 5:
         console.log("Berhasil keluar");
         updateItem();
         break;
