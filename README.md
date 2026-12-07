@@ -13,7 +13,7 @@
 | Avatar | Name | NIM & Class | GitHub | Contributions | Commits |
 | :---: | :--- | :--- | :--- | :--- | :---: |
 | <img src="https://github.com/R1TGAMING.png" width="48" height="48" /> | **Rafi Sofyan Triyanto** | 263140701111013 - T1A | [@R1TGAMING](https://github.com/R1TGAMING) | Repository Setup, Update Feature (`updateItem`), Search Feature (`searchItem`), Validation, Docs | 32 |
-| <img src="https://github.com/cchasyz.png" width="48" height="48" /> | **Hasan** | 263140700111044 - T1A | [@HasyDev](https://github.com/HasyDev) |  Delete Feature (`deleteItem`), Menu Feature (`order`) | 5 |
+| <img src="https://github.com/HasyDev.png" width="48" height="48" /> | **Hasan** | 263140700111044 - T1A | [@HasyDev](https://github.com/HasyDev) |  Delete Feature (`deleteItem`), Menu Feature (`order`) | 5 |
 | <img src="https://github.com/salsahramadhani-sudo.png" width="48" height="48" /> | **Sal Sah Ramadhani** | 263140701111024 - T1A | [@salsahramadhani-sudo](https://github.com/salsahramadhani-sudo) | Read Feature (`checkItem`), Create Feature (`addItem`), Docs | 3 |
 
 ## 📋 Requirements
