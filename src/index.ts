@@ -112,7 +112,7 @@ function createOrder(): void {
 
     // Meminta input nomor menu dari pengguna
     const menuChoiceInput: string = readline.question(
-      `\nMasukkan pilihan: (1-${menuItems.length}) / 0 untuk kembali: `,
+      `\nMasukkan pilihan: (1-${menuItems.length}) / 0 untuk kembali / -1 untuk search: `,
     );
     const menuChoice: number = Number(menuChoiceInput);
 
@@ -122,9 +122,14 @@ function createOrder(): void {
       return;
     }
 
+    if (menuChoice == -1) {
+      searchItem();
+      return;
+    }
+
     if (
       !Number.isInteger(menuChoice) ||
-      menuChoice < 1 ||
+      menuChoice <= -1 ||
       menuChoice > menuItems.length
     ) {
       console.log(
@@ -193,7 +198,7 @@ function checkItem(): void {
 
   // Minta ID untuk menampilkan detail menu
   const idInput: string = readline.question(
-    "Masukkan ID menu untuk melihat detail (0 untuk kembali): ",
+    "Masukkan ID menu untuk melihat detail (0: untuk kembali, -1: untuk search item): ",
   );
   const selectedId: number = Number(idInput);
 
@@ -203,8 +208,13 @@ function checkItem(): void {
     return;
   }
 
+  if (selectedId === -1) {
+    searchItem();
+    return;
+  }
+
   // Validasi input ID
-  if (!Number.isInteger(selectedId) || selectedId < 0) {
+  if (!Number.isInteger(selectedId) || selectedId <= -1) {
     console.log("ID tidak valid! Masukkan angka yang benar.\n");
     return;
   }
@@ -322,7 +332,7 @@ function deleteItem(): void {
 
   // Minta ID menu yang ingin dihapus
   const idInput: string = readline.question(
-    "Masukkan ID menu yang ingin dihapus (0 untuk batal): ",
+    "Masukkan ID menu yang ingin dihapus (0: untuk batal, -1: untuk search item): ",
   );
   const targetId: number = Number(idInput);
 
@@ -332,8 +342,13 @@ function deleteItem(): void {
     return;
   }
 
+  if (targetId === -1) {
+    searchItem();
+    return;
+  }
+
   // Validasi input ID
-  if (!Number.isInteger(targetId) || targetId < 0) {
+  if (!Number.isInteger(targetId) || targetId <= -1) {
     console.log("ID tidak valid! Masukkan angka yang benar.\n");
     return;
   }
@@ -387,11 +402,18 @@ function updateItem(): void {
   console.log("--------------------------------\n");
 
   const inputId: number = Number(
-    readline.question("• Masukan ID yang ingin diupdate (0: untuk kembali): "),
+    readline.question(
+      "• Masukan ID yang ingin diupdate (0: untuk kembali, -1: untuk search item): ",
+    ),
   );
 
   if (inputId === 0) {
     console.log("Berhasil keluar");
+    return;
+  }
+
+  if (inputId === -1) {
+    searchItem();
     return;
   }
 
@@ -559,6 +581,60 @@ function updateItem(): void {
         break;
     }
   } while (updateAgain);
+}
+
+function searchItem(): void {
+  let results;
+  const inputSearch = readline.question("• Masukan nama yang ingin dicari: ");
+  const inputFilterValidation = readline.keyInYN(
+    "• Apakah ingin menggunakan filter? ",
+  );
+
+  if (inputFilterValidation) {
+    const categories = menuItems
+      .map((item) => item.category)
+      .filter(
+        (cat, i) => menuItems.findIndex((item) => item.category === cat) === i,
+      );
+    console.log("--------------------------------");
+    for (const category of categories) {
+      console.log(`• ${category}`);
+    }
+    console.log("--------------------------------\n");
+
+    const inputFilter = readline.question(
+      "• Masukan nama kategori yang ingin difilter: ",
+    );
+
+    results = menuItems.filter((item, index) => {
+      return (
+        item.name.toLowerCase().includes(inputSearch) &&
+        item.category === inputFilter
+      );
+    });
+  } else {
+    results = menuItems.filter((item, index) => {
+      return item.name.toLowerCase().includes(inputSearch);
+    });
+  }
+
+  console.log("\nResults");
+
+  if (results.length === 0) {
+    console.log("Data tidak ditemukan.");
+    return;
+  }
+
+  for (let i = 0; i < results.length; i++) {
+    const item = results[i];
+    console.log("--------------------------------");
+    console.log(`ID        : ${item?.id}`);
+    console.log(`Nama Menu : ${item?.name}`);
+    console.log(`Harga     : Rp${item?.price.toLocaleString("id-ID")}`);
+    console.log(`Stok      : ${item?.stock}`);
+    console.log(`Category  : ${item?.category}`);
+  }
+  console.log("--------------------------------");
 }
 
 // Titik masuk utama aplikasi
