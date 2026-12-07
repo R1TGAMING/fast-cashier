@@ -8,19 +8,13 @@
 <p>Simple cashier application with Command Line Interface (CLI) based. build with Typescript.</p>
 
 
-## 🧑‍💻 Divisions Member
+## 🧑‍💻 Divisions Member & Contributions
 
-1. Rafi Sofyan Triyanto - 263140701111013 - T1A 
-    - Repository Setup
-    - Update Feature
-    - Search Feature
-    - Validation
-2. Sal Sah Ramadhani - 263140701111024 - T1A
-    - Read Feature
-    - Create Feature
-3. Hasan - 263140700111044 - T1A 
-    - Delete Feature
-    - Menu Feature
+| Avatar | Name | NIM & Class | GitHub | Contributions | Commits |
+| :---: | :--- | :--- | :--- | :--- | :---: |
+| <img src="https://github.com/R1TGAMING.png" width="48" height="48" /> | **Rafi Sofyan Triyanto** | 263140701111013 - T1A | [@R1TGAMING](https://github.com/R1TGAMING) | Repository Setup, Update Feature (`updateItem`), Search Feature (`searchItem`), Validation, Docs | 32 |
+| <img src="https://github.com/cchasyz.png" width="48" height="48" /> | **Hasan** | 263140700111044 - T1A | [@HasyDev](https://github.com/HasyDev) |  Delete Feature (`deleteItem`), Menu Feature (`order`) | 5 |
+| <img src="https://github.com/salsahramadhani-sudo.png" width="48" height="48" /> | **Sal Sah Ramadhani** | 263140701111024 - T1A | [@salsahramadhani-sudo](https://github.com/salsahramadhani-sudo) | Read Feature (`checkItem`), Create Feature (`addItem`), Docs | 3 |
 
 ## 📋 Requirements
 - typescript>=6.0.3
@@ -49,3 +43,7 @@ npx tsc
 node dist/index.ts
 ```
 done.
+
+<a href="https://github.com/R1TGAMING/typescript-console-application-pemdas/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=R1TGAMING/typescript-console-application-pemdas" alt="Contributors" />
+</a>
