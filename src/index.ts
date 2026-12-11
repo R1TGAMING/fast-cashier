@@ -156,6 +156,10 @@ function showOrderSummary(): void {
   console.log(`Total Item : ${totalItemCount}`);
   console.log(`Total Bayar: Rp ${subTotal}`);
   console.log("Terima kasih telah berbelanja!");
+
+  // Reset total setelah ringkasan ditampilkan agar order berikutnya mulai dari nol
+  subTotal = 0;
+  totalItemCount = 0;
 }
 
 // Menangani alur pembuatan pesanan oleh pengguna
@@ -185,7 +189,7 @@ function createOrder(): void {
     // Validasi nomor menu yang dipilih
     if (
       !Number.isInteger(menuChoice) ||
-      menuChoice <= -1 ||
+      menuChoice < 1 ||
       menuChoice > menuItems.length
     ) {
       console.log(
@@ -448,9 +452,9 @@ function updateItem(): void {
     switch (inputUpdate) {
       // Ubah nama item
       case 1:
-        const inputNama = readline.question(
-          `• Berikan nilai yang diubah (${item.name}): `,
-        );
+        const inputNama = readline
+          .question(`• Berikan nilai yang diubah (${item.name}): `)
+          .trim();
 
         if (inputNama.length === 0) {
           console.log("Nilai tidak boleh kosong! coba lagi.");
@@ -482,8 +486,14 @@ function updateItem(): void {
           readline.question(`• Berikan nilai yang diubah (${item.price}): `),
         );
 
+        if (!Number.isInteger(inputPrice) || inputPrice <= 0) {
+          console.log("Harga tidak valid! Masukkan angka bulat lebih dari 0.\n");
+          updateAgain = true;
+          break;
+        }
+
         const confirmUpdateHarga: boolean = confirmAction(
-          `Apakah anda yakin ingin mengupdate menu "${item.price}" (ID: ${item.id})? `,
+          `Apakah anda yakin ingin mengupdate harga menjadi "${inputPrice}" (ID: ${item.id})? `,
         );
 
         if (!confirmUpdateHarga) {
@@ -492,7 +502,7 @@ function updateItem(): void {
           break;
         }
 
-        if (inputPrice) item.price = inputPrice;
+        item.price = inputPrice;
 
         console.log(`Menu ID "${item.id}" berhasil diupdate!\n`);
         showItemTable(item);
@@ -506,8 +516,15 @@ function updateItem(): void {
           readline.question(`• Berikan nilai yang diubah (${item.stock}): `),
         );
 
+        
+        if (!Number.isInteger(inputStock) || inputStock < 0) {
+          console.log("Stok tidak valid! Masukkan angka bulat 0 atau lebih.\n");
+          updateAgain = true;
+          break;
+        }
+
         const confirmUpdateStock: boolean = confirmAction(
-          `Apakah anda yakin ingin mengupdate menu "${item.stock}" (ID: ${item.id})? `,
+          `Apakah anda yakin ingin mengupdate stok menjadi "${inputStock}" (ID: ${item.id})? `,
         );
 
         if (!confirmUpdateStock) {
@@ -528,11 +545,18 @@ function updateItem(): void {
       case 4:
         displayCategories("\nCategory List / Buat Baru");
 
-        const inputCategory: string = readline.question(
-          `• Berikan nilai yang diubah (${item.category}): `,
-        );
+        const inputCategory: string = readline
+          .question(`• Berikan nilai yang diubah (${item.category}): `)
+          .trim();
+
+        if (!inputCategory) {
+          console.log("Category tidak boleh kosong!\n");
+          updateAgain = true;
+          break;
+        }
+
         const confirmCategory: boolean = confirmAction(
-          `Apakah anda yakin ingin mengupdate menu "${item.category}" (ID: ${item.id})? `,
+          `Apakah anda yakin ingin mengupdate category menjadi "${inputCategory}" (ID: ${item.id})? `,
         );
 
         if (!confirmCategory) {
@@ -542,12 +566,16 @@ function updateItem(): void {
         }
 
         item.category = inputCategory;
+
+        console.log(`Menu ID "${item.id}" berhasil diupdate!\n`);
+        showItemTable(item);
+
+        updateAgain = confirmAction("• Apakah ingin update menu lagi? ");
         break;
 
       // Keluar dari menu pembaruan item saat ini
       case 5:
         console.log("Berhasil keluar");
-        updateItem();
         return;
 
       default:
@@ -561,7 +589,9 @@ function updateItem(): void {
 // Mencari item menu berdasarkan nama dan opsional filter kategori
 function searchItem(): void {
   let results: Items[];
-  const inputSearch = readline.question("• Masukan nama yang ingin dicari: ");
+  const inputSearch = readline
+    .question("• Masukan nama yang ingin dicari: ")
+    .trim();
   const inputFilterValidation = confirmAction(
     "• Apakah ingin menggunakan filter? ",
   );
@@ -570,14 +600,15 @@ function searchItem(): void {
   if (inputFilterValidation) {
     displayCategories("\nCategory List");
 
-    const inputFilter = readline.question(
-      "• Masukan nama kategori yang ingin difilter: ",
-    );
+    const inputFilter = readline
+      .question("• Masukan nama kategori yang ingin difilter: ")
+      .trim()
+      .toLowerCase();
 
     results = menuItems.filter((item) => {
       return (
         item.name.toLowerCase().includes(inputSearch.toLowerCase()) &&
-        item.category === inputFilter
+        item.category.toLowerCase() === inputFilter
       );
     });
   } else {
