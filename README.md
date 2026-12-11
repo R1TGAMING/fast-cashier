@@ -40,7 +40,7 @@ npx tsc
 ```
 5. run the program
 ```bash
-node dist/index.ts
+node dist/index.js
 ```
 done.
 
